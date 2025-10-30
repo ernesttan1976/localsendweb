@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  localsend-web:
+    build:
+      context: .
+      dockerfile: Containerfile
+    image: localsend-web
+    container_name: localsend-web-run
+    ports:
+      - "8088:8088"
+    volumes:
+      - caddy-data:/data
+    restart: unless-stopped
+
+volumes:
+  caddy-data:
